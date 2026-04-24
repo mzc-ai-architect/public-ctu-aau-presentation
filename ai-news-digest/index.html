@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>매일 아침, AI가 정리해주는 클라우드 업계 동향 — AI 공작단 2604</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css" />
+
+  <style>
+    :root {
+      --accent: #FF7A00;
+      --accent-soft: #FFB266;
+      --bg: #0E0E12;
+      --bg-soft: #1A1A22;
+      --line: #2A2A36;
+      --muted: #9AA0A6;
+    }
+
+    /* 은은한 배경 애니메이션 — 두 개의 글로우가 느리게 부유 */
+    html, body { background: var(--bg); }
+    .reveal-viewport { position: relative; background: var(--bg); }
+    .reveal-viewport::before,
+    .reveal-viewport::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+    .reveal-viewport::before {
+      width: 560px; height: 560px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      top: -12%; left: -10%;
+      animation: glowA 11s ease-in-out infinite alternate;
+    }
+    .reveal-viewport::after {
+      width: 660px; height: 660px;
+      background: radial-gradient(circle, #5B8AF6 0%, transparent 70%);
+      bottom: -18%; right: -12%;
+      animation: glowB 14s ease-in-out infinite alternate;
+    }
+    @keyframes glowA {
+      0%   { transform: translate3d(0, 0, 0) scale(1);          opacity: 0.18; filter: blur(120px) hue-rotate(0deg); }
+      50%  { transform: translate3d(180px, 120px, 0) scale(1.3); opacity: 0.42; filter: blur(100px) hue-rotate(-15deg); }
+      100% { transform: translate3d(-120px, 200px, 0) scale(0.9); opacity: 0.24; filter: blur(130px) hue-rotate(10deg); }
+    }
+    @keyframes glowB {
+      0%   { transform: translate3d(0, 0, 0) scale(1);           opacity: 0.16; filter: blur(120px) hue-rotate(0deg); }
+      50%  { transform: translate3d(-160px, -180px, 0) scale(1.25); opacity: 0.38; filter: blur(100px) hue-rotate(20deg); }
+      100% { transform: translate3d(140px, -100px, 0) scale(1.1); opacity: 0.22; filter: blur(130px) hue-rotate(-10deg); }
+    }
+    /* 애니메이션 선호도 낮은 사용자 배려 */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-viewport::before,
+      .reveal-viewport::after { animation: none; }
+    }
+    /* 슬라이드 콘텐츠가 글로우 위에 올라오도록 */
+    .reveal { position: relative; z-index: 1; }
+
+    .reveal {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 30px;
+      color: #E8E8EA;
+    }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 0 40px; }
+
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Pretendard', sans-serif;
+      text-transform: none;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .reveal h1 { font-size: 2.4em; line-height: 1.2; }
+    .reveal h2 { font-size: 1.6em; margin-bottom: 0.4em; }
+    .reveal h3 { font-size: 1.2em; color: var(--accent-soft); margin-bottom: 0.3em; }
+
+    .reveal .slide-number {
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* 강조 색상 */
+    .accent { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.7em; color: var(--muted); }
+
+    /* 표지 */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+    }
+    .cover .eyebrow {
+      color: var(--accent);
+      font-size: 0.9em;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5em;
+    }
+    .cover h1 {
+      font-size: 2.2em;
+      margin-bottom: 0.4em;
+    }
+    .cover .subtitle {
+      font-size: 1.1em;
+      color: var(--muted);
+      margin-bottom: 2em;
+    }
+    .cover .meta {
+      font-size: 0.85em;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 1em;
+    }
+    .cover .meta strong { color: #FFFFFF; }
+
+    /* 코드 */
+    .reveal pre {
+      box-shadow: none;
+      width: 100%;
+      font-size: 0.5em;
+    }
+    .reveal pre code {
+      padding: 18px 22px;
+      border-radius: 8px;
+      max-height: 480px;
+      line-height: 1.5;
+    }
+    .reveal code {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      background: var(--bg-soft);
+      color: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    /* 인라인 code 자간 — 이메일 @ 앞뒤 등 조밀한 문자열 가독성 */
+    .reveal :not(pre) > code {
+      letter-spacing: 0.04em;
+    }
+
+    /* Twemoji — 오픈소스 세련된 이모지 세트 (jdecked 커뮤니티 포크) */
+    img.emoji {
+      height: 1em;
+      width: 1em;
+      margin: 0 0.08em 0 0.06em;
+      vertical-align: -0.12em;
+      display: inline-block;
+    }
+
+    /* 박스 */
+    .box {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .box.accent { border-color: var(--accent); }
+
+    /* 2단 컬럼 */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+    /* 비교 (전후) */
+    .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    .vs .bad, .vs .good {
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .vs .bad { background: rgba(255, 80, 80, 0.08); border-color: rgba(255, 80, 80, 0.4); }
+    .vs .good { background: rgba(120, 220, 120, 0.08); border-color: rgba(120, 220, 120, 0.4); }
+    .vs .label { font-size: 0.75em; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* 파이프라인 다이어그램 */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 30px 0;
+    }
+    .pipeline .step {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 10px;
+      text-align: center;
+      position: relative;
+    }
+    .pipeline .step .num {
+      color: var(--accent);
+      font-size: 0.7em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .pipeline .step .name {
+      font-size: 0.85em;
+      font-weight: 600;
+      margin: 4px 0;
+    }
+    .pipeline .step .desc {
+      font-size: 0.65em;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .pipeline .step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 0.9em;
+    }
+
+    /* AWS 아키텍처 */
+    .arch {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin: 24px 0;
+      align-items: center;
+    }
+    .arch .node {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 0.7em;
+    }
+    .arch .node .icon { font-size: 1.6em; display: block; margin-bottom: 6px; }
+    .arch .node .name { font-weight: 600; color: #FFFFFF; }
+    .arch .arrow { text-align: center; color: var(--accent); font-size: 1.2em; }
+
+    /* 리스트 */
+    .reveal ul, .reveal ol { margin-left: 1.2em; }
+    .reveal ul li, .reveal ol li { margin: 0.4em 0; line-height: 1.5; }
+
+    /* 메트릭 카드 */
+    .metric {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 22px;
+      border-radius: 6px;
+    }
+    .metric .num {
+      font-size: 1.8em;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .metric .label {
+      font-size: 0.75em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* 출처 표 */
+    table.sources { width: 100%; border-collapse: collapse; font-size: 0.75em; }
+    table.sources td { padding: 6px 12px; border-bottom: 1px solid var(--line); }
+    table.sources td:first-child { color: var(--accent-soft); font-weight: 600; width: 24%; }
+
+    /* 푸터 */
+    .footer {
+      position: absolute;
+      bottom: 18px;
+      left: 40px;
+      right: 40px;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+
+    /* 마지막 Q&A */
+    .qa {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+    }
+    .qa h1 { font-size: 4em; }
+    .qa .links {
+      margin-top: 1em;
+      color: var(--muted);
+      font-size: 0.9em;
+    }
+    .qa .links code { background: transparent; color: var(--accent-soft); }
+
+    /* QR 코드 카드 */
+    .qr-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+    .qr-card.accent { border-color: var(--accent); }
+    .qr-card img {
+      width: 220px;
+      height: 220px;
+      background: white;
+      padding: 8px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .qr-card h3 { margin: 0 0 4px; font-size: 1.05em; }
+    .qr-card .qr-meta { font-size: 0.7em; color: var(--muted); }
+
+    /* 실제 Slack 이미지 */
+    .slack-shot {
+      max-width: 100%;
+      max-height: 620px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* 라이브 데모 iframe */
+    .demo-frame {
+      width: 100%;
+      height: 620px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============================================================== -->
+    <!-- 1. 표지 -->
+    <!-- ============================================================== -->
+    <section>
+      <div class="cover">
+        <div class="eyebrow">AI 공작단 2604 · Use Case</div>
+        <h1>매일 아침, AI가 정리해주는<br/>클라우드 업계 동향</h1>
+        <div class="subtitle">RSS × AI 에이전트 × S3로 만든 개인 뉴스레터</div>
+        <div class="meta" style="display: flex; align-items: center; gap: 14px;">
+          <span><strong>김보근</strong> · CTU AI Architect Unit &nbsp;|&nbsp; 2026.04.29 (수)</span>
+          <img src="icons/megazone-wordmark.png" alt="MegazoneCloud" style="height: 22px; width: auto; opacity: 0.9; margin-left: 4px;" />
+        </div>
+      </div>
+      <aside class="notes">
+        안녕하세요. CTU AI Architect Unit의 김보근입니다.
+        오늘은 제가 매일 아침 받아보는 AI 뉴스 다이제스트를 어떻게 만들었는지,
+        그 과정에서 겪은 시행착오를 20분 동안 공유드리겠습니다.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 2. Hook — 결과부터 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>매일 아침 8시, <code>#ctu-ai-news</code>에 이게 옵니다</h2>
+      <div style="display: flex; gap: 40px; margin-top: 16px; align-items: flex-start;">
+        <div style="flex: 1.4;">
+          <img src="image.png" alt="실제 Slack 스크린샷 — 보근's AI 동료" class="slack-shot" style="display: block; margin: 0;" />
+        </div>
+        <div style="flex: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="box accent">
+            <h3>📌 실제 운영 중</h3>
+            <ul style="font-size: 0.82em;">
+              <li>봇: <strong>보근's AI 동료</strong></li>
+              <li>채널: <code>#ctu-ai-news</code></li>
+              <li>발송: 매일 <strong>08:01 KST</strong></li>
+              <li>오늘로 <strong class="accent">31일째</strong> 무중단</li>
+            </ul>
+          </div>
+          <div class="box">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center;">
+              <div>
+                <img src="qr/slack-thread-140.png"
+                     alt="04-17 다이제스트 메시지 QR"
+                     style="width: 110px; height: 110px; background: white; padding: 5px; border-radius: 6px;" />
+                <p class="small" style="margin: 6px 0 0; font-weight: 600;">🔍 미리보기</p>
+                <p class="small" style="margin: 0; font-size: 0.65em;">04-17 메시지로 점프</p>
+              </div>
+              <div>
+                <img src="qr/slack-channel-140.png"
+                     alt="#ctu-ai-news 채널 입장 QR"
+                     style="width: 110px; height: 110px; background: white; padding: 5px; border-radius: 6px;" />
+                <p class="small" style="margin: 6px 0 0; font-weight: 600;">📲 채널 입장</p>
+                <p class="small" style="margin: 0; font-size: 0.65em;"><code>#ctu-ai-news</code></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="text-align: center; margin-top: 8px;">
+        04-17 금요일 실제 발송분
+      </p>
+      <aside class="notes">
+        결론부터 보여드리면, 이런 형태로 매일 아침 8시 1분에 #ctu-ai-news 채널로 옵니다.
+        봇 이름은 "보근's AI 동료"이고, 오늘로 31일째 빠짐 없이 운영 중입니다.
+        오른쪽 QR 찍으시면 채널로 바로 이동되니까, 같이 받아보실 분들은 지금 찍어두세요 —
+        내일 아침에 첫 다이제스트 받으실 수 있습니다.
+        오늘 발표는 이걸 어떻게 만들었고, 만드는 과정에서 무엇을 배웠는지에 대한 이야기입니다.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 3. 자기소개 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>About Me</h2>
+      <div style="display: flex; gap: 40px; margin-top: 24px; align-items: flex-start;">
+        <div style="flex: 1.4;">
+          <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 18px;">
+            <img src="images/profile.jpg" alt="김보근"
+                 style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); flex-shrink: 0;" />
+            <div>
+              <h3 style="margin: 0 0 4px;">김보근</h3>
+              <p style="font-size: 0.85em; margin: 0;">
+                <strong>CTU · AI Architect Unit</strong><br/>
+                <span class="muted">MegazoneCloud</span>
+              </p>
+            </div>
+          </div>
+          <p style="font-size: 0.8em; color: var(--muted); margin-bottom: 6px;">— 커리어 —</p>
+          <ul style="font-size: 0.82em; line-height: 1.6;">
+            <li><strong>2021.10 ~ 2024 상반기</strong> · GCP Engineer<br/>
+              <span class="small">주: <code>Vertex AI</code> · <code>BigQuery</code> / 부: <code>GKE</code></span></li>
+            <li><strong>2024 하반기 ~ 현재</strong> · AI Architect<br/>
+              <span class="small">AWS 기반 AX 프로젝트 수행 — <code>Bedrock</code> + <code>AgentCore</code></span></li>
+          </ul>
+          <p style="font-size: 0.8em; color: var(--muted); margin: 16px 0 6px;">— 요즘 —</p>
+          <ul style="font-size: 0.82em; line-height: 1.6;">
+            <li>Claude Code · Kiro CLI로 업무 자동화</li>
+            <li>에이전트 하네스 구성 · 프롬프트 관리 · 멀티모달 RAG</li>
+          </ul>
+        </div>
+        <div class="box" style="flex: 1; text-align: center;">
+          <h3 style="margin-bottom: 12px;">📬 Contact</h3>
+          <img src="qr/linkedin-200.png"
+               alt="LinkedIn QR"
+               style="width: 170px; height: 170px; background: white; padding: 6px; border-radius: 8px; display: block; margin: 0 auto 10px;" />
+          <p class="small" style="font-weight: 600; margin: 0;">💼 LinkedIn</p>
+          <p class="small" style="font-size: 0.7em; margin: 2px 0 14px;">linkedin.com/in/bogeunkim</p>
+          <p style="font-size: 0.78em; line-height: 1.6; border-top: 1px solid var(--line); padding-top: 12px; margin: 0;">
+            <code>bgkim@megazone.com</code>
+          </p>
+        </div>
+      </div>
+      <aside class="notes">
+        간단히 자기소개 드리면, 2021년 10월 메가존에 입사해서 2024년 상반기까지 GCP Engineer로 활동했습니다.
+        주로 Vertex AI와 BigQuery, 부가적으로 GKE 관련 서비스를 다뤘고요.
+        2024년 하반기부터 본격적으로 AI Architect로 전환해서 지금은 AWS 기반 AX 프로젝트를 수행 중입니다.
+        서비스로 보면 Bedrock과 AgentCore 기반의 프로젝트를 주로 다루고 있습니다.
+        요즘은 Claude Code나 Kiro CLI로 업무 자동화를 많이 하고 있고, 에이전트 하네스 구성이나 프롬프트 관리, 멀티모달 RAG 같은 주제에 관심이 많습니다.
+        오른쪽 QR은 LinkedIn이니 편하게 connect 걸어주세요.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 4. Problem 1 — 정보 과부하 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>왜 만들었나 <span class="muted" style="font-size: 0.6em;">— 문제 ①</span></h2>
+      <h3 style="margin-top: 6px;">매일 <span class="accent">이 정도</span>가 쏟아진다 <span class="muted" style="font-size: 0.55em;">— 일 평균 <strong>120건</strong> 발행</span></h3>
+
+      <style>
+        .blog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+        .blog-grid figure { margin: 0; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; position: relative; }
+        .blog-grid img { display: block; width: 100%; height: 125px; object-fit: cover; object-position: top; margin: 0; }
+        .blog-grid figcaption { font-size: 0.52em; padding: 4px 8px; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); }
+        .blog-grid figcaption strong { color: #E8E8EA; }
+        .row-label { position: absolute; left: 8px; top: 6px; font-size: 0.48em; padding: 2px 8px; border-radius: 3px; background: rgba(14,14,18,0.8); color: var(--accent-soft); font-weight: 600; letter-spacing: 0.05em; }
+      </style>
+
+      <div class="blog-grid">
+        <!-- Row 1: 클라우드 공식 -->
+        <figure><span class="row-label">CLOUD</span><img src="screenshots/aws-whatsnew.png" alt=""/><figcaption><strong>AWS What's New</strong> · 영문 공식</figcaption></figure>
+        <figure><img src="screenshots/aws-korea.png" alt=""/><figcaption><strong>AWS Korea Blog</strong> · 국문 공식</figcaption></figure>
+        <figure><img src="screenshots/azure.png" alt=""/><figcaption><strong>Microsoft Azure Blog</strong></figcaption></figure>
+        <figure><img src="screenshots/gcp-blog.png" alt=""/><figcaption><strong>Google Cloud Blog</strong></figcaption></figure>
+
+        <!-- Row 2: 모델 · 프레임워크 -->
+        <figure><span class="row-label">MODEL</span><img src="screenshots/anthropic.png" alt=""/><figcaption><strong>Anthropic News</strong></figcaption></figure>
+        <figure><img src="screenshots/openai.png" alt=""/><figcaption><strong>OpenAI News</strong></figcaption></figure>
+        <figure><img src="screenshots/deepmind.png" alt=""/><figcaption><strong>Google DeepMind</strong></figcaption></figure>
+        <figure><img src="screenshots/langchain.png" alt=""/><figcaption><strong>LangChain Blog</strong> · 프레임워크</figcaption></figure>
+
+        <!-- Row 3: 매체 · 커뮤니티 -->
+        <figure><span class="row-label">COMMUNITY</span><img src="screenshots/aitimes.png" alt=""/><figcaption><strong>AI타임스</strong> · 국내 매체</figcaption></figure>
+        <figure><img src="screenshots/geeknews.png" alt=""/><figcaption><strong>GeekNews</strong> · 국내 커뮤니티</figcaption></figure>
+        <figure><img src="screenshots/hackernews.png" alt=""/><figcaption><strong>HackerNews</strong></figcaption></figure>
+        <figure><img src="screenshots/localllama.png" alt=""/><figcaption><strong>r/LocalLLaMA</strong></figcaption></figure>
+      </div>
+
+      <p class="small" style="margin-top: 10px; text-align: center;">
+        + <code>AWS ML Blog</code> · <code>Anthropic Engineering</code> · <code>r/MachineLearning</code> · <code>r/aws</code> 등 <strong class="accent">16개 소스</strong>에서 동시 수집
+      </p>
+
+      <aside class="notes">
+        AI Architect로 일하면 이런 소스들을 매일 훑어야 합니다. 화면에 12개 보이지만 실제로는 16개를 구독 중이에요.
+        윗줄은 AWS·Azure·GCP 클라우드 4대장, 가운뎃줄은 Anthropic·OpenAI·DeepMind 같은 모델사와 LangChain 같은 프레임워크,
+        아랫줄은 AI타임스·GeekNews·HackerNews·Reddit 같은 매체와 커뮤니티.
+        CloudWatch Logs 실측으로 31일 평균 하루 120건 수집됐고, 오늘 4월 23일은 필터·중복 제거 거쳐 최종 86건이 들어왔습니다.
+        사람이 다 읽으면 한 달 10시간인데, 이걸 5분 안에 끝내자는 게 출발점이었어요.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 5. Problem 2 — 관점 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>왜 만들었나 <span class="muted" style="font-size: 0.6em;">— 문제 ②</span></h2>
+      <h3 style="margin-top: 16px;">진짜 일은 "지금 볼 만한 글"을 <span class="accent">추려내는 것</span></h3>
+      <p class="small" style="margin-top: 8px;">
+        오늘 04-23 <code>AWS What's New</code> 12건 중, AI Architect가 우선 봐야 할 건 2건
+      </p>
+      <div class="cols" style="margin-top: 14px;">
+        <div class="box">
+          <h3 style="color: var(--muted);">지금은 우선순위 낮음 · 10/12</h3>
+          <p class="small" style="margin-bottom: 8px;">AI와 무관한 인프라·운영 업데이트</p>
+          <ul style="font-size: 0.78em; line-height: 1.45; color: var(--muted);">
+            <li>Amazon EC2 C8i-flex — 신규 리전 가용</li>
+            <li>AWS Network Firewall Managed Rules</li>
+            <li>Amazon EC2 Managed resource visibility</li>
+            <li>AWS Secrets Manager — MongoDB Atlas 지원</li>
+            <li>Amazon RDS Custom — SQL Server GDR</li>
+            <li>AWS Lambda — 16개 리전 추가</li>
+            <li>Amazon OpenSearch — 소프트웨어 롤백</li>
+            <li>Amazon Corretto 분기 패치</li>
+            <li>...</li>
+          </ul>
+        </div>
+        <div class="box accent">
+          <h3>지금 당장 볼 만한 것 · 2/12</h3>
+          <p class="small" style="margin-bottom: 8px;">Bedrock / SageMaker AI / Agent 관련</p>
+          <ul style="font-size: 0.85em;">
+            <li>Amazon Bedrock <strong>AgentCore</strong> 신규 기능</li>
+            <li>Amazon SageMaker AI — <strong>Qwen3.5</strong> 서버리스 파인튜닝</li>
+          </ul>
+          <p class="small accent" style="margin-top: 14px;">
+            → 키워드 매칭으로는 분리 불가<br/>
+            ("Lambda", "Managed" 등은 양쪽에 모두 등장)
+          </p>
+        </div>
+      </div>
+      <p class="small" style="margin-top: 18px; text-align: center;">
+        ※ 모든 글이 AI 얘기일 수는 없다 — <strong class="accent">내 관점의 우선순위로 추려내는 큐레이션</strong>이 진짜 일
+      </p>
+      <aside class="notes">
+        AWS What's New는 AWS의 모든 신규 발표가 들어오는 범용 피드입니다.
+        오늘 4월 23일 12건이 들어왔는데, 그 중 EC2 리전 추가, Network Firewall, RDS 패치 같은 건
+        AI Architect 관점에서 지금 당장 우선순위는 낮은 글들이에요 — AI와 무관하거나 인프라 일반 업데이트.
+        정말 오늘 봐야 할 건 Bedrock AgentCore와 SageMaker AI Qwen 파인튜닝 2건.
+        모든 글이 AI일 필요는 없고, 참고할 만한 우선순위 높은 글을 추려내는 큐레이션이 본질적인 일입니다.
+        그런데 이게 키워드로는 안 되는 게, "Lambda durable functions"는 지나가고 "Bedrock AgentCore"만 남겨야 하는데
+        둘 다 일반적인 단어라 의미를 이해해야 걸러낼 수 있어요.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 6. Why AI Agent 1 — 규칙 vs 맥락 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>그럼 그 <span class="accent">우선순위</span>는 누가 판단하나</h2>
+      <p style="margin-top: 8px;">큐레이션은 "글의 의미를 이해"해야 가능 — 규칙으로는 한계가 명확하다.</p>
+      <div class="vs" style="margin-top: 14px;">
+        <div class="bad">
+          <div class="label">규칙 기반 — 맥락을 못 본다</div>
+          <p style="font-size: 0.85em; margin: 6px 0 10px;">
+            <code>"Claude" OR "Bedrock"</code> 식 키워드 매칭
+          </p>
+          <ul style="font-size: 0.8em;">
+            <li>제품 발표 vs 사용 후기 구분 불가</li>
+            <li>범용 단어(<code>Lambda</code>, <code>Managed</code>)는 양쪽에 등장</li>
+            <li>키워드 밖의 핵심 발표는 그대로 누락</li>
+            <li>동일 사건이 여러 소스에 나와도 중복 못 묶음</li>
+          </ul>
+        </div>
+        <div class="good">
+          <div class="label">AI 에이전트 — 의미를 이해한다</div>
+          <p style="font-size: 0.85em; margin: 6px 0 10px;">
+            <code>MSP AI Architect 역할</code>을 프롬프트로 주입
+          </p>
+          <ul style="font-size: 0.8em;">
+            <li>제목 + 본문 + 출처를 종합해 <strong>중요도 판단</strong></li>
+            <li>같은 사건 다른 출처 → <strong>토픽으로 자동 그룹핑</strong></li>
+            <li>WHAT · WHY · IMPACT · INSIGHT <strong>구조화 출력</strong>까지</li>
+            <li>매일 기준이 흔들리지 않게 <strong>역할·우선순위 고정</strong></li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top: 22px; text-align: center;">
+        <strong class="accent">맥락 판단이 필요한 큐레이션은 AI 에이전트가 사실상 유일한 선택</strong>
+      </p>
+      <aside class="notes">
+        결국 핵심 질문은 "누가 우선순위를 정하느냐"입니다.
+        키워드 필터로는 "Claude Opus 4.7 출시"와 "Claude 써봤어요" 같은 글을 구분 못 해요 — 단어만 보기 때문이죠.
+        "Lambda durable functions" 같은 범용 단어는 양쪽 카테고리에 다 등장하고, 키워드가 안 들어간 발표는 아예 놓칩니다.
+        같은 사건이 여러 소스에서 중복 나와도 규칙으로는 묶지 못하고요.
+        반면 LLM은 제목과 본문 맥락을 이해해서 "이건 MSP AI Architect 관점에서 우선순위가 높다"를 판단하고,
+        비슷한 사건을 묶어 토픽으로 만들고, WHAT/WHY/IMPACT 같은 구조까지 채워줍니다.
+        그래서 이런 큐레이션은 선택이 아니라 거의 필연적으로 AI 에이전트로 갈 수밖에 없었어요.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 7. Why AI Agent 2 — 출력 구조 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>출력 <span class="accent">구조</span>까지 정의해야 <strong>5초 안에 읽힌다</strong></h2>
+      <p class="small" style="margin-top: 6px;">
+        같은 기사 2편 (<code>Anthropic · Introducing Claude Opus 4.7</code> + <code>AWS · Opus 4.7 available in Bedrock</code>) · 같은 모델(<code>claude-sonnet-4-6</code>) · 다른 프롬프트
+      </p>
+
+      <div class="vs" style="margin-top: 12px;">
+        <div class="bad">
+          <div class="label">일반 프롬프트 — "짧게 요약해주세요"</div>
+          <p style="font-size: 0.64em; line-height: 1.5; margin-top: 6px;">
+            Anthropic이 최신 모델인 Claude Opus 4.7을 공식 출시했습니다. 이 모델은 Opus 4.6 대비 고급 소프트웨어 엔지니어링 능력이 크게 향상되었으며, 복잡한 장기 실행 작업을 더욱 정확하고 일관성 있게 처리할 수 있습니다. 또한 고해상도 이미지 지원(최대 약 375만 화소)을 통해 멀티모달 처리 능력이 대폭 개선되었고, 지시 사항 준수 및 자체 출력 검증 능력도 강화되었습니다. Claude Opus 4.7은 Claude API를 비롯해 Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry 등 주요 클라우드 플랫폼에서 이용 가능하며, 가격은 Opus 4.6과 동일하게 입력 토큰 100만 개당 5달러, 출력 토큰 100만 개당 25달러로 책정되었습니다.
+          </p>
+          <p class="small" style="margin-top: 8px; color: #ff9a9a;">
+            → 정보는 있지만 시선이 멈출 곳이 없음 · 스캔 불가 · 매일 형식이 달라짐
+          </p>
+        </div>
+
+        <div class="good">
+          <div class="label">구조화 프롬프트 — <code>WHAT / WHY / IMPACT / INSIGHT</code></div>
+          <div style="font-size: 0.64em; line-height: 1.55; margin-top: 6px;">
+            <p style="margin: 3px 0;"><strong style="color: var(--accent);">WHAT</strong> &nbsp; <strong>Claude Opus 4.7</strong>가 <strong>Amazon Bedrock</strong> 및 Anthropic API에 GA 출시 (<code>claude-opus-4-7</code>)</p>
+            <p style="margin: 3px 0;"><strong style="color: var(--accent);">WHY</strong> &nbsp;&nbsp; Opus 4.6 대비 에이전틱 코딩·장기 작업·고해상도 비전 전반 성능 개선, 자체 출력 검증 능력 추가</p>
+            <p style="margin: 3px 0;"><strong style="color: var(--accent);">IMPACT</strong> &nbsp; 가격 동일(<strong>$5/M input, $25/M output</strong>), 토크나이저 변경으로 입력 토큰 <strong>1.0~1.35×</strong> 증가 유의</p>
+            <p style="margin: 3px 0; border-top: 1px solid rgba(120,220,120,0.3); padding-top: 5px;"><strong style="color: var(--accent);">INSIGHT</strong> &nbsp; 에이전틱 코딩·문서 분석 워크로드 고객 제안 시 Opus 4.7 업그레이드를 검토할 만하다. <code>effort</code> 파라미터와 <code>task budgets</code>(퍼블릭 베타) 조합으로 토큰 비용 최적화 설계 권장</p>
+          </div>
+          <p class="small" style="margin-top: 8px; color: #9aff9a;">
+            → 라벨을 따라가면 5초 안에 요점 4개 + 실행 포인트까지 파악
+          </p>
+        </div>
+      </div>
+
+      <p class="small" style="margin-top: 12px; text-align: center;">
+        좌: 04-17 발표 직후 실제 Bedrock 호출 결과 · 우: 같은 날 <code>#ctu-ai-news</code>에 실제로 발송된 버전
+      </p>
+
+      <aside class="notes">
+        둘 다 오늘 발표 준비하면서 실제로 Bedrock을 호출해서 받은 출력이에요.
+        입력 기사는 같습니다 — Anthropic 공식 발표 본문과 AWS What's New의 Bedrock 제공 공지 2편.
+        왼쪽은 "짧게 요약해주세요"라는 일반적인 프롬프트, 오른쪽은 MZC AI Architect 관점의 WHAT/WHY/IMPACT/INSIGHT 프롬프트 결과입니다.
+        왼쪽은 정보가 다 들어있지만 4~5줄을 다 읽어야 핵심이 잡히고, 매일 형식도 달라져요.
+        오른쪽은 라벨만 따라가면 "무슨 일·왜·영향·뭘 할까"가 5초 안에 들어옵니다.
+        특히 INSIGHT가 "그래서 내가 뭘 해야 하나"를 답하는 자리라 실무에 바로 연결돼요.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 8. Architecture 1 — 파이프라인 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>전체 파이프라인 — 6단계</h2>
+      <div class="pipeline">
+        <div class="step">
+          <div class="num">01</div>
+          <div class="name">Collect</div>
+          <div class="desc">16개 소스 병렬 수집</div>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <div class="name">Filter</div>
+          <div class="desc">24h 윈도우<br/>중복 제거</div>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <div class="name">Group</div>
+          <div class="desc">Bedrock<br/>토픽 그룹핑</div>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <div class="name">Summarize</div>
+          <div class="desc">본문 fetch<br/>+ 3줄 요약</div>
+        </div>
+        <div class="step">
+          <div class="num">05</div>
+          <div class="name">Render</div>
+          <div class="desc">Web · Slack · Email</div>
+        </div>
+        <div class="step">
+          <div class="num">06</div>
+          <div class="name">Notify</div>
+          <div class="desc">Slack + S3 업로드</div>
+        </div>
+      </div>
+      <div class="cols" style="margin-top: 30px;">
+        <div class="box">
+          <h3>핵심 결정</h3>
+          <ul style="font-size: 0.8em;">
+            <li><strong>병렬화</strong> — 수집/요약 모두 ThreadPool</li>
+            <li><strong>2단 LLM</strong> — Group + Summary 분리</li>
+            <li><strong>멀티모달</strong> — 차트 이미지도 함께 분석</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>비용 최적화</h3>
+          <ul style="font-size: 0.8em;">
+            <li>Lambda <strong>15분 1회/일</strong></li>
+            <li>S3 정적 호스팅 + CloudFront</li>
+            <li>Bedrock <strong>온디맨드</strong> (월 $X 수준)</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        파이프라인은 6단계입니다.
+        16개 소스에서 기사 모으고, 24시간 안의 것만 필터링한 다음,
+        Bedrock으로 두 번 LLM 호출을 해요. 한 번은 토픽 그룹핑, 한 번은 토픽별 요약.
+        그리고 Web/Slack/Email 세 가지 포맷으로 렌더해서 발송합니다.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 9. Architecture 2 — AWS 구성도 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>AWS 구성도</h2>
+
+      <style>
+        .aws-arch { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+        .aws-zone { background: rgba(26,26,34,0.6); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px 12px; position: relative; }
+        .aws-zone-label { position: absolute; top: -9px; left: 14px; background: var(--bg); padding: 0 8px; font-size: 10px; letter-spacing: 0.18em; color: var(--accent); font-weight: 700; }
+        .aws-flow { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+        .aws-service { display: flex; flex-direction: column; align-items: center; min-width: 130px; padding: 4px 8px; }
+        .aws-service img { width: 52px; height: 52px; margin: 0 0 6px !important; }
+        .aws-service .svc-name { font-size: 14px; font-weight: 600; color: #F2F2F4; }
+        .aws-service .svc-attr { font-size: 11px; color: var(--muted); margin-top: 2px; letter-spacing: 0.01em; }
+        .aws-service.external img, .aws-service.external .ext-icon { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 36px; background: #4A154B; border-radius: 8px; color: white; margin-bottom: 6px; }
+        .aws-arrow { color: var(--accent); font-size: 22px; font-weight: 300; opacity: 0.75; }
+        .aws-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      </style>
+
+      <div class="aws-arch">
+        <div class="aws-split">
+          <div class="aws-zone">
+            <span class="aws-zone-label">SCHEDULE · COMPUTE</span>
+            <div class="aws-flow">
+              <div class="aws-service">
+                <img src="aws-icons/eventbridge.png" alt="EventBridge"/>
+                <div class="svc-name">EventBridge</div>
+                <div class="svc-attr">cron · 08:00 KST</div>
+              </div>
+              <div class="aws-arrow">→</div>
+              <div class="aws-service">
+                <img src="aws-icons/lambda.png" alt="Lambda"/>
+                <div class="svc-name">Lambda</div>
+                <div class="svc-attr">Py3.13 · ARM64 · 512MB</div>
+              </div>
+            </div>
+          </div>
+          <div class="aws-zone">
+            <span class="aws-zone-label">AI</span>
+            <div class="aws-flow">
+              <div class="aws-service">
+                <img src="aws-icons/bedrock.png" alt="Bedrock"/>
+                <div class="svc-name">Bedrock</div>
+                <div class="svc-attr">Claude Sonnet 4.6</div>
+              </div>
+              <div class="aws-arrow">↔</div>
+              <div class="aws-service">
+                <img src="aws-icons/bedrock-agentcore.png" alt="Prompt Mgmt"/>
+                <div class="svc-name">Prompt Management</div>
+                <div class="svc-attr">CfnPrompt</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="aws-zone">
+          <span class="aws-zone-label">STORAGE · DELIVERY · NOTIFY</span>
+          <div class="aws-flow">
+            <div class="aws-service">
+              <img src="aws-icons/s3.png" alt="S3"/>
+              <div class="svc-name">S3</div>
+              <div class="svc-attr">digest.json · html · img</div>
+            </div>
+            <div class="aws-arrow">→</div>
+            <div class="aws-service">
+              <img src="aws-icons/cloudfront.png" alt="CloudFront"/>
+              <div class="svc-name">CloudFront</div>
+              <div class="svc-attr">정적 사이트</div>
+            </div>
+            <div class="aws-arrow" style="opacity: 0.3;">|</div>
+            <div class="aws-service">
+              <img src="aws-icons/sns.png" alt="SNS"/>
+              <div class="svc-name">SNS</div>
+              <div class="svc-attr">email</div>
+            </div>
+            <div class="aws-arrow" style="opacity: 0.3;">|</div>
+            <div class="aws-service">
+              <img src="icons/slack.svg" alt="Slack"/>
+              <div class="svc-name">Slack Webhook</div>
+              <div class="svc-attr">#ctu-ai-news</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="aws-zone">
+          <span class="aws-zone-label">OPERATIONS</span>
+          <div class="aws-flow">
+            <div class="aws-service">
+              <img src="aws-icons/sqs.png" alt="SQS"/>
+              <div class="svc-name">SQS (DLQ)</div>
+              <div class="svc-attr">실패 격리 · 14d 보관</div>
+            </div>
+            <div class="aws-arrow">→</div>
+            <div class="aws-service">
+              <img src="aws-icons/cloudwatch.png" alt="CloudWatch"/>
+              <div class="svc-name">CloudWatch</div>
+              <div class="svc-attr">Errors · Duration Alarm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="small" style="margin-top: 14px; text-align: center;">
+        전체 인프라는 <strong class="accent">AWS CDK (Python)</strong> 한 파일에 정의 — <code>cdk deploy</code> 한 번이면 끝
+      </p>
+
+      <aside class="notes">
+        전체 AWS 구성입니다. 위에서부터 보시면 — 왼쪽은 스케줄과 컴퓨트, 오른쪽은 AI.
+        EventBridge가 매일 08:00 KST에 Lambda를 깨우고, Lambda가 Bedrock을 두 번 호출합니다 (그룹핑 + 요약).
+        프롬프트는 Bedrock Prompt Management(CfnPrompt)에 따로 관리해서 코드 배포 없이 수정 가능해요.
+        가운데 박스는 저장·배포·알림 — S3에 쓰고 CloudFront로 서빙, SNS로 이메일, Slack Webhook으로 #ctu-ai-news 발송.
+        아래는 운영 — DLQ에 실패 격리, CloudWatch에서 Errors와 Duration 알람.
+        이 모든 인프라가 CDK 한 파일에 정의돼 있어서 cdk deploy 한 번이면 다 올라갑니다.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 10. Architecture 3 — 2단 LLM -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>왜 LLM을 두 번 부르나</h2>
+      <div class="cols">
+        <div class="box">
+          <div class="label small accent">STAGE 1 — Grouping</div>
+          <h3 style="margin-top: 4px;">토픽으로 묶기</h3>
+          <p class="small"><strong>입력:</strong> 1000개 기사 제목 + 출처 + 링크</p>
+          <p class="small"><strong>출력:</strong> 비슷한 사건끼리 묶인 토픽 JSON</p>
+          <pre><code class="language-json">[
+  {
+    "topic": "Claude 4.7 Opus 출시",
+    "tag": "Release",
+    "hot": true,
+    "keywords": ["claude", "opus", "bedrock"],
+    "articles": [...]
+  }
+]</code></pre>
+        </div>
+        <div class="box">
+          <div class="label small accent">STAGE 2 — Summary</div>
+          <h3 style="margin-top: 4px;">토픽별 요약 (병렬)</h3>
+          <p class="small"><strong>입력:</strong> 토픽 1개의 상위 5개 기사 본문 + 이미지</p>
+          <p class="small"><strong>출력:</strong> WHAT/WHY/IMPACT + INSIGHT</p>
+          <pre><code class="language-json">{
+  "summary": "WHAT: ...\nWHY: ...\nIMPACT: ...",
+  "insight": "고객 PoC에 적용을 검토할 만하다.",
+  "include_images": [0]
+}</code></pre>
+        </div>
+      </div>
+      <p class="small" style="margin-top: 18px; text-align: center;">
+        → 분리 이유: <strong>컨텍스트 한계</strong> (전체 본문은 200K 토큰 초과) + <strong>품질</strong> (긴 컨텍스트 hallucination 회피) + <strong>토픽별 병렬화</strong> + <strong>실패 격리</strong>
+      </p>
+      <aside class="notes">
+        한 번에 다 시키는 게 더 간단해 보이지만 사실 그게 안 됩니다.
+        첫째, 컨텍스트 한계 — 오늘 86개 기사 본문을 다 넣으면 약 43만 토큰이 나오는데, Sonnet 4.6의 컨텍스트는 20만이에요. 물리적으로 안 들어갑니다.
+        그래서 1단계는 제목·링크만으로 그룹핑하고, 2단계에서 토픽별 상위 5개 기사만 본문을 가져와요.
+        둘째, 컨텍스트가 들어간다고 해도 품질이 떨어집니다. 긴 컨텍스트에서는 중간 정보가 잘 활용되지 않는 lost-in-the-middle 현상이 있고, 그룹핑·요약·인사이트를 한 프롬프트에 섞으면 instruction following이 흔들려서 hallucination이 늘어요. 특히 그룹핑은 제목만으로 충분한 작업인데 본문까지 주면 모델이 디테일에 끌려가 분류 기준이 흔들립니다.
+        셋째, 토픽별 요약을 병렬로 처리할 수 있어서 속도도 5분에서 1분으로 줄어듭니다.
+        넷째, 한 토픽 요약이 실패해도 다른 토픽은 살아남고요.
+        비용도 결과적으로 절감되긴 하지만 (43만 → 16만 토큰), 그건 부수효과지 분리한 이유는 아니에요.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 11. 시행착오 1 — 프롬프트 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>시행착오 ① <span class="muted" style="font-size: 0.6em;">"AI에게 알아서 골라줘"의 실제 결과</span></h2>
+      <p class="small" style="margin-top: 4px;">같은 86건 입력 · 같은 모델(<code>claude-sonnet-4-6</code>) · 다른 프롬프트 — <strong>실제 토픽 제목 비교</strong></p>
+
+      <div class="vs" style="margin-top: 12px;">
+        <div class="bad">
+          <div class="label">A · 일반 프롬프트 → <strong>9개 토픽</strong></div>
+          <p style="font-size: 0.7em; margin: 4px 0 8px; color: var(--muted);"><code>"중요한 것만 골라서 토픽으로 묶어줘"</code></p>
+          <p style="font-size: 0.7em; margin: 0 0 4px; color: #ff9a9a; font-weight: 600;">A가 한 덩어리로 묶은 토픽 ↓</p>
+          <ul style="font-size: 0.7em; line-height: 1.45;">
+            <li><strong>AI 에이전트 플랫폼 경쟁 심화</strong> — OpenAI · Google · AWS 동시 발표 <span class="muted">(7건 뭉침)</span></li>
+            <li><strong>Google Cloud Next '26</strong> — AI 인프라 및 데이터 플랫폼 대규모 업데이트 <span class="muted">(7건 뭉침)</span></li>
+            <li><strong>OpenAI</strong> — 의료·프라이버시 분야 신규 기능 출시 <span class="muted">(2건 뭉침)</span></li>
+          </ul>
+          <p style="font-size: 0.68em; margin-top: 8px; color: #ff9a9a;">→ Bedrock AgentCore 발표가 "에이전트 경쟁" 한 줄에 묻힘</p>
+        </div>
+
+        <div class="good">
+          <div class="label">B · 역할 + 우선순위 정의 → <strong>30개 토픽</strong> (HOT 16)</div>
+          <p style="font-size: 0.7em; margin: 4px 0 8px; color: var(--accent-soft);"><code>&lt;role&gt;MSP AI Architect 큐레이터&lt;/role&gt; + 선별 기준 7개</code></p>
+          <p style="font-size: 0.7em; margin: 0 0 4px; color: #9aff9a; font-weight: 600;">B가 분리해서 보존한 토픽 (위 7건이 ↓ 5개로) ↓</p>
+          <ul style="font-size: 0.7em; line-height: 1.45;">
+            <li>🔥 <strong>Amazon Bedrock AgentCore</strong> 신규 기능 발표</li>
+            <li>🔥 <strong>OpenAI ChatGPT Workspace Agents</strong> 출시</li>
+            <li>🔥 <strong>Google Cloud — Agent Skills Repository</strong> 발표</li>
+            <li>🔥 <strong>OpenAI Responses API</strong>, WebSocket 지원</li>
+            <li>🔥 <strong>Bedrock + Neptune + Mem0</strong> 기업 메모리 아키텍처</li>
+          </ul>
+          <p style="font-size: 0.68em; margin-top: 8px; color: #9aff9a;">→ MSP AI Architect가 "지금 봐야 할 것" 5개가 각각 독립 노출</p>
+        </div>
+      </div>
+
+      <p style="margin-top: 14px; text-align: center; font-size: 0.95em;">
+        AI에게 <strong>"알아서"</strong>는 = <strong>관점 없는 임의 큐레이터</strong> · 역할·우선순위를 명시해야 <strong class="accent">내 관점</strong>이 결과에 반영된다
+      </p>
+
+      <aside class="notes">
+        제가 발표 준비하면서 실제로 두 프롬프트를 같은 86개 기사에 돌려봤습니다.
+        왼쪽처럼 "중요한 것만 골라서 묶어줘"라고만 시키면 9개 토픽으로 뭉뚱그려져요.
+        그 중 "AI 에이전트 플랫폼 경쟁 심화"라는 한 줄에 OpenAI, Google, AWS의 7건 발표가 다 묻혀버립니다.
+        Bedrock AgentCore라는 구체적 발표가 청중 시야에서 사라지는 거죠.
+        오른쪽은 역할(MSP AI Architect 큐레이터)과 우선순위 7가지를 명시한 프롬프트인데,
+        같은 7건을 5개 독립 토픽으로 분리해서 각각의 의미를 보존했어요.
+        AI에게 "알아서 해줘"는 결국 "내 관점이 빠진 임의 큐레이터"가 되더라고요.
+        역할과 우선순위를 명시해야 비로소 내가 보고 싶은 관점이 결과물에 반영됩니다.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 12. 시행착오 2 — HTML/JSON 분리로 output 토큰 절감 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>시행착오 ② <span class="muted" style="font-size: 0.6em;">반복 생성 HTML은 템플릿으로 고정</span></h2>
+      <p class="small" style="margin-top: 4px;">같은 구조를 매일 LLM이 다시 그리게 하지 말 것 — <strong>일회성 HTML은 예외</strong>, 핵심은 <strong>반복 생성</strong></p>
+
+      <!-- 토큰 구성 비교 바 차트 -->
+      <div style="margin-top: 22px;">
+        <div style="display: grid; grid-template-columns: 320px 1fr 130px; gap: 14px; align-items: center; margin-bottom: 10px;">
+          <div style="text-align: right; white-space: nowrap;">
+            <span style="font-size: 0.8em; color: #ff9a9a; font-weight: 700;">❌ HTML 직접 출력</span>
+            <span style="font-size: 0.65em; color: var(--muted); margin-left: 6px;">· 매일 재생성</span>
+          </div>
+          <div style="display: flex; height: 44px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line);">
+            <div style="flex: 6468; background: rgba(255,80,80,0.8); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.7em;">CSS·JS·구조 6,468t</div>
+            <div style="flex: 3292; background: rgba(255,140,80,0.75); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.7em;">카드 마크업 3,292t</div>
+            <div style="flex: 4691; background: rgba(90,160,240,0.85); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.7em;">데이터 4,691t</div>
+          </div>
+          <div style="font-weight: 700; font-size: 1.1em; color: #ff9a9a;">14,451t</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 320px 1fr 130px; gap: 14px; align-items: center;">
+          <div style="text-align: right; white-space: nowrap;">
+            <span style="font-size: 0.8em; color: #9aff9a; font-weight: 700;">✅ JSON만 출력</span>
+            <span style="font-size: 0.65em; color: var(--muted); margin-left: 6px;">· 템플릿은 1회 고정</span>
+          </div>
+          <div style="display: flex; height: 44px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); width: 32.5%;">
+            <div style="flex: 1; background: rgba(90,160,240,0.85); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.7em;">데이터 4,691t</div>
+          </div>
+          <div style="font-weight: 700; font-size: 1.1em; color: #9aff9a;">4,691t</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 320px 1fr 130px; gap: 14px; margin-top: 6px;">
+          <div></div>
+          <div style="font-size: 0.65em; color: var(--muted); display: flex; gap: 16px;">
+            <span><span style="display: inline-block; width: 10px; height: 10px; background: rgba(255,80,80,0.8); border-radius: 2px; vertical-align: middle;"></span> 보일러플레이트</span>
+            <span><span style="display: inline-block; width: 10px; height: 10px; background: rgba(255,140,80,0.75); border-radius: 2px; vertical-align: middle;"></span> 반복 마크업</span>
+            <span><span style="display: inline-block; width: 10px; height: 10px; background: rgba(90,160,240,0.85); border-radius: 2px; vertical-align: middle;"></span> 실 데이터</span>
+          </div>
+          <div></div>
+        </div>
+      </div>
+
+      <!-- 3가지 이유 -->
+      <div class="cols-3" style="margin-top: 22px;">
+        <div class="box" style="padding: 12px 14px;">
+          <img src="images/card-consistency.jpg" alt="" style="display: block; width: 42%; aspect-ratio: 1/1; object-fit: cover; border-radius: 6px; margin: 0 auto 8px;">
+          <h3 style="margin: 0;">🎨 디자인 일관성</h3>
+          <p class="small" style="margin-top: 4px;">매일 색상·여백이 미세하게 흔들리지 않음<br>템플릿 1곳 수정 → 과거 포함 전체 즉시 반영</p>
+        </div>
+        <div class="box" style="padding: 12px 14px;">
+          <img src="images/card-cost.jpg" alt="" style="display: block; width: 42%; aspect-ratio: 1/1; object-fit: cover; border-radius: 6px; margin: 0 auto 8px;">
+          <h3 style="margin: 0;">💸 output 비용 −67%</h3>
+          <p class="small" style="margin-top: 4px;">output은 input × 5배(<code>$15/Mtok</code>)<br>비싼 토큰으로 <code>div</code>·<code>svg</code> 재생산 방지</p>
+        </div>
+        <div class="box" style="padding: 12px 14px;">
+          <img src="images/card-validation.jpg" alt="" style="display: block; width: 42%; aspect-ratio: 1/1; object-fit: cover; border-radius: 6px; margin: 0 auto 8px;">
+          <h3 style="margin: 0;">✅ 검증·재시도 용이</h3>
+          <p class="small" style="margin-top: 4px;">JSON은 스키마로 즉시 검증<br>HTML은 렌더해봐야 <code>div</code> 안 닫힘·데이터 누락 발견</p>
+        </div>
+      </div>
+
+      <aside class="notes">
+        시행착오 2번째는 출력 형식 분리입니다. 처음엔 LLM이 HTML 페이지를 통째로 만들게 했어요.
+        오해 없게 짚으면, LLM에게 HTML 생성시키는 것 자체가 나쁜 건 아닙니다. 시안 뽑기나 일회성 페이지는 오히려 좋은 용도죠.
+        문제는 "매일 같은 구조가 반복"되는 시나리오에서 매번 다시 만들게 하는 겁니다.
+
+        바 차트를 보시면, HTML을 매일 출력하면 14,451토큰 중 데이터는 4,691(32%)뿐이고 나머지 67%는 CSS·스크립트 보일러플레이트와 반복 마크업이에요.
+        JSON으로 바꾸면 딱 데이터 4,691토큰만 나가고 나머지는 한 번 만들어둔 정적 템플릿이 담당합니다.
+
+        세 가지 이유가 있어요.
+        첫째, 디자인 일관성. 매일 LLM이 새로 그리면 모서리·여백·색상이 미세하게 달라져서 사용자 입장에서 사이트가 매일 다르게 느껴져요. 이게 가장 결정적입니다.
+        템플릿은 한 곳만 고치면 과거 포함 모든 일자에 즉시 반영되고요.
+
+        둘째, output 비용. output은 input보다 5배 비싼데 그 비싼 토큰의 67%가 마크업 보일러플레이트로 나가요. 연 약 $53 절감인데, 금액보다 설계 원칙 문제죠.
+        참고로 Sonnet 4.6 max_output은 64k라 14k HTML도 한 번에 들어가긴 합니다. 물리적 한계가 아니에요.
+
+        셋째, 검증. JSON은 스키마로 즉시 실패 감지·재시도가 되지만 HTML은 렌더해봐야 div 안 닫힘, 데이터 누락을 알 수 있습니다.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 13. 시행착오 3 — Slack -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>시행착오 ③ <span class="muted" style="font-size: 0.6em;">Push는 핵심만, Pull은 전체</span></h2>
+      <p class="small" style="margin-top: 4px;">채널 특성에 맞춘 정보 계층화 — 한 채널에 다 욱여넣지 말 것</p>
+
+      <div class="cols" style="margin-top: 22px;">
+        <!-- PUSH: Slack -->
+        <div class="box" style="border-left: 4px solid #ff9a4a;">
+          <div class="label small" style="color: #ff9a4a;">📢 PUSH · Slack</div>
+          <h3 style="margin-top: 4px;">HOT 토픽만</h3>
+          <p class="small" style="margin-top: 8px;"><strong>알림이 먼저 도달</strong>하는 채널<br>→ 정말 봐야 할 것만 신중하게</p>
+          <ul style="font-size: 0.78em; margin-top: 10px; line-height: 1.6;">
+            <li>매일 자동 발송 (강제 노출)</li>
+            <li>모바일에서 빠른 스캔</li>
+            <li>요약 + 핵심 인사이트만</li>
+          </ul>
+        </div>
+        <!-- PULL: Web -->
+        <div class="box" style="border-left: 4px solid #4a90e2;">
+          <div class="label small" style="color: #4a90e2;">🌐 PULL · Web</div>
+          <h3 style="margin-top: 4px;">전체 토픽</h3>
+          <p class="small" style="margin-top: 8px;">사용자가 <strong>찾아서 들어오는</strong> 채널<br>→ 정보 풍부해도 OK</p>
+          <ul style="font-size: 0.78em; margin-top: 10px; line-height: 1.6;">
+            <li>키워드 검색 / 태그 필터</li>
+            <li>원문 링크 + 출처 + 이미지</li>
+            <li>이전 일자 탐색</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin-top: 28px; font-size: 0.95em;">
+        💡 <strong>알림 채널의 본질은 "신중함"</strong> — 다 보여주려 하지 말고, 봐야 할 것만 푸시 + 나머지는 들어와서 보게
+      </p>
+
+      <aside class="notes">
+        세 번째 시행착오는 배포 채널 분리입니다.
+        핵심은 "Push 채널과 Pull 채널은 본질이 다르다"예요.
+
+        Slack 같은 푸시 채널은 알림이 사용자에게 먼저 도달하죠. 그래서 정말 봐야 할 것만 신중하게 보내야 합니다. HOT 토픽만 골라 보내는 이유죠.
+        반대로 웹 같은 풀 채널은 사용자가 직접 찾아서 들어옵니다. 정보가 풍부해도 부담이 안 돼요. 그래서 그날 수집한 전체 토픽을 키워드 필터, 검색, 이전 일자 탐색까지 다 제공합니다.
+
+        처음에는 모든 토픽을 Slack에 다 욱여넣으려 했어요. 참고로 Slack Block Kit은 50블록 제한이라 토픽당 3블록 기준 약 16개까지는 기술적으로 가능합니다.
+        근데 그만큼 보내면 알림으로 받기 부담스러워서 안 보게 되더라고요. 그래서 HOT 태그가 붙은 토픽만 골라서 보냅니다 — 기술 한계가 아니라 UX 판단이에요.
+
+        매일 푸시는 HOT만 받고, 더 보고 싶을 때 웹으로 들어와 전체를 탐색하는 패턴 — 이게 채널별 본질에 맞는 사용 행태입니다.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 14. 데모 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>라이브 데모 <span class="muted" style="font-size: 0.6em;">— 지금 띄운 화면이 실시간 다이제스트입니다</span></h2>
+      <div style="display: grid; grid-template-columns: 1fr 200px; gap: 20px; margin-top: 14px; align-items: center;">
+        <iframe class="demo-frame" src="https://dmldc8mgsukpy.cloudfront.net/digest/latest/" loading="lazy" title="AI News Digest live"></iframe>
+        <div style="text-align: center;">
+          <img src="qr/web-latest-240.png" alt="QR code" style="width: 100%; background: white; padding: 10px; border-radius: 8px; box-sizing: border-box;">
+          <p class="small" style="margin-top: 8px;">📱 폰으로 스캔해서<br>직접 접속해보세요</p>
+        </div>
+      </div>
+      <aside class="notes">
+        지금 슬라이드 안에 떠 있는 게 실제 라이브 사이트입니다. iframe으로 임베드한 거고요.
+        옆에 QR 찍으시면 폰에서 바로 접속 가능합니다.
+        latest 경로로 들어오면 항상 가장 최근 날짜 다이제스트로 자동 리다이렉트되고, 날짜별로 12개월 영구 보관되니까 Slack 못 본 날도 찾아볼 수 있어요.
+        스크롤해보시면 오늘 토픽 40여 개, 기사 80여 건 정리된 게 보입니다.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 16. 배운 것 -->
+    <!-- ============================================================== -->
+    <section>
+      <h2>AI에게 일을 잘 맡긴다는 것 <span class="muted" style="font-size: 0.6em;">— LLM을 신입사원이라 생각해보세요</span></h2>
+      <p class="small" style="margin-top: 4px;">똑똑하지만 맥락을 모르는 신입. 일을 잘 맡기는 원칙은 사람에게든 LLM에게든 똑같다.</p>
+
+      <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 16px;">
+        <div class="box accent">
+          <h3>1️⃣ 한 번에 많이, 모호하게 시키지 말 것</h3>
+          <p class="small">"알아서 중요한 것 골라줘"는 신입이 임의 기준으로 일하게 두는 것 — <strong>역할·관점·우선순위를 글로 적어서</strong> 맡겨야 의도가 재현된다.</p>
+        </div>
+        <div class="box accent">
+          <h3>2️⃣ 결과물 양식은 당신이 먼저 만들어라</h3>
+          <p class="small">매일 보고서 템플릿을 새로 그리게 두는 상사는 없다 — <strong>양식은 고정, 변하는 내용만 LLM이 채우게</strong> 하면 디자인 일관성·비용·검증이 한 번에 해결된다.</p>
+        </div>
+        <div class="box accent">
+          <h3>3️⃣ 받는 사람에 따라 결과물 깊이를 조절하라</h3>
+          <p class="small">임원 보고에 팀원 휴가 일정까지 넣지 않는 것처럼 — <strong>받는 사람에게 필요한 것만</strong> 걸러서, 알림 채널은 엄선, 탐색 채널은 풍부하게.</p>
+        </div>
+      </div>
+
+      <aside class="notes">
+        오늘 가져가실 것은 LLM을 신입사원이라 생각하면 전부 설명됩니다. 똑똑하지만 맥락을 모르는 사람이에요. 그런 사람에게 일을 잘 맡기는 원칙 세 가지입니다.
+
+        첫째, 한 번에 많이 또는 모호하게 시키지 마세요. "알아서 중요한 것 골라줘"는 신입이 자기 기준으로 일 처리하는 것과 같아요. 역할(MSP AI Architect), 관점(우리 팀이 뭘 봐야 하는지), 우선순위를 글로 적어야 결과가 재현됩니다. 시행착오 1번에서 9개였던 토픽이 30개로 선명하게 갈라진 이유도 이 원칙입니다.
+
+        둘째, 결과물 양식은 당신이 먼저 만들어 주세요. 매일 보고서 템플릿을 새로 그리게 두는 상사는 없죠. LLM도 똑같습니다. 양식(HTML·CSS·구조)은 한 번만 만들어서 고정하고, LLM은 그 안을 채우는 데이터(JSON)만 뱉게 하면 디자인 일관성, 비용 절감, 스키마 검증까지 한 번에 해결됩니다.
+
+        셋째, 받는 사람에 따라 결과물을 걸러내야 합니다. 임원 보고에 팀원 휴가 스케줄을 일일이 적어 넣는 신입은 없잖아요. 받는 사람 입장에서 불필요한 것은 빼고 줘야 합니다. Slack은 알림으로 먼저 도달하니까 HOT 토픽만 엄선, Web은 자발적으로 들어오는 채널이니까 전체를 다 제공. 채널 특성에 맞춘 필터링이 답입니다.
+
+        이 원칙들은 이 프로젝트에만 해당되는 게 아니라 LLM에게 일을 맡기는 모든 상황에 적용됩니다.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 17. 채널 홍보 (NEW) -->
+    <!-- ============================================================== -->
+    <section>
+      <h2 style="text-align: center;">같이 받아보실래요?</h2>
+      <p style="text-align: center; color: var(--muted); margin-top: 8px; font-size: 0.9em;">핸드폰 꺼내서 QR 찍으시면 됩니다</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 40px; justify-items: center;">
+        <div style="text-align: center;">
+          <img src="qr/slack-channel-240.png" alt="Slack 채널 QR" style="width: 320px; height: 320px; background: white; padding: 14px; border-radius: 12px; box-sizing: border-box;" />
+          <h3 style="margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <img src="icons/slack.svg" alt="Slack" style="width: 24px; height: 24px;" />
+            <span>Slack <span class="muted" style="font-weight: 400;">·</span> <code>#ctu-ai-news</code></span>
+          </h3>
+        </div>
+        <div style="text-align: center;">
+          <img src="qr/web-latest-240.png" alt="웹 다이제스트 QR" style="width: 320px; height: 320px; background: white; padding: 14px; border-radius: 12px; box-sizing: border-box;" />
+          <h3 style="margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <img src="icons/globe.svg" alt="Web" style="width: 24px; height: 24px;" />
+            <span>Web <span class="muted" style="font-weight: 400;">·</span> <code>/digest/latest/</code></span>
+          </h3>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px;">
+        <img src="images/mascot.jpg" alt="보근's AI 동료" style="width: 72px; height: 72px; border-radius: 12px;" />
+        <p style="color: var(--muted); margin: 0;">
+          <strong style="color: #FFFFFF;">보근's AI 동료</strong>가 매일 출근 인사 드릴게요
+        </p>
+      </div>
+
+      <aside class="notes">
+        왼쪽 QR 찍으시면 #ctu-ai-news Slack 채널로 바로 입장되고, 내일 아침 8시에 첫 다이제스트 받으실 수 있습니다.
+        오른쪽은 웹 다이제스트 — 지난 31일치 보관되어 있으니 나중에 검색용으로도 쓰실 수 있어요.
+        지금 바로 핸드폰 꺼내서 찍어보세요.
+      </aside>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 18. Q&A -->
+    <!-- ============================================================== -->
+    <section>
+      <div class="qa">
+        <div style="position: relative; width: 420px; height: 420px; margin: 0 auto 20px;">
+          <video id="mascot-video" autoplay loop muted playsinline
+                 style="position: absolute; left: -9999px; top: 0; width: 512px; height: 512px; pointer-events: none;">
+            <source src="video/mascot-thanks.mp4" type="video/mp4">
+            <source src="video/mascot-thanks.webm" type="video/webm">
+          </video>
+          <canvas id="mascot-canvas" width="512" height="512"
+                  style="position: absolute; top: 0; left: 0; width: 420px; height: 420px;"></canvas>
+        </div>
+        <h1>감사합니다</h1>
+      </div>
+      <script>
+        (function() {
+          const video = document.getElementById('mascot-video');
+          const canvas = document.getElementById('mascot-canvas');
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          console.log('[mascot] init', { video, canvas });
+
+          video.addEventListener('error', e => console.error('[mascot] video error', video.error));
+          video.addEventListener('loadeddata', () => console.log('[mascot] video loadeddata', video.videoWidth, video.videoHeight));
+          video.addEventListener('play', () => console.log('[mascot] video playing'));
+
+          let failed = false;
+          let drew = false;
+          function render() {
+            if (!failed && video.readyState >= 2) {
+              try {
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const d = frame.data;
+                const w = canvas.width, h = canvas.height;
+                const total = w * h;
+                const visited = new Uint8Array(total);
+                const queue = new Int32Array(total);
+                let qHead = 0, qTail = 0;
+                // 시드: 4변 모든 픽셀 (확실한 배경 영역)
+                for (let x = 0; x < w; x++) {
+                  queue[qTail++] = x; visited[x] = 1;
+                  const bi = (h - 1) * w + x;
+                  queue[qTail++] = bi; visited[bi] = 1;
+                }
+                for (let y = 1; y < h - 1; y++) {
+                  const li = y * w;
+                  queue[qTail++] = li; visited[li] = 1;
+                  const ri = li + w - 1;
+                  queue[qTail++] = ri; visited[ri] = 1;
+                }
+                // BFS flood fill — 녹색으로 연결된 픽셀만 처리, 외곽선 통과 못 함
+                while (qHead < qTail) {
+                  const idx = queue[qHead++];
+                  const pi = idx * 4;
+                  const r = d[pi], g = d[pi+1], b = d[pi+2];
+                  const greenness = g - (r + b) / 2;
+                  if (b >= g - 5 || greenness < 8) continue;  // 녹색 아님 → 더 이상 확산 안 함
+                  if (greenness > 28) {
+                    d[pi+3] = 0;
+                  } else {
+                    const t = (greenness - 8) / 20;
+                    d[pi+3] = Math.floor(d[pi+3] * (1 - t));
+                    d[pi+1] = Math.min(g, Math.max(r, b));
+                  }
+                  // 4-이웃 추가
+                  const x = idx % w, y = (idx / w) | 0;
+                  if (x > 0 && !visited[idx - 1]) { visited[idx - 1] = 1; queue[qTail++] = idx - 1; }
+                  if (x < w - 1 && !visited[idx + 1]) { visited[idx + 1] = 1; queue[qTail++] = idx + 1; }
+                  if (y > 0 && !visited[idx - w]) { visited[idx - w] = 1; queue[qTail++] = idx - w; }
+                  if (y < h - 1 && !visited[idx + w]) { visited[idx + w] = 1; queue[qTail++] = idx + w; }
+                }
+                ctx.putImageData(frame, 0, 0);
+                if (!drew) { console.log('[mascot] first frame drawn OK'); drew = true; }
+              } catch (e) {
+                failed = true;
+                console.warn('[mascot] chromakey failed, showing raw video (green bg):', e.message);
+                canvas.style.display = 'none';
+              }
+            }
+            requestAnimationFrame(render);
+          }
+          video.play().catch(err => console.warn('[mascot] autoplay blocked', err));
+          requestAnimationFrame(render);
+        })();
+      </script>
+      <aside class="notes">
+        질문 받겠습니다. 시간이 부족하면 끝나고 따로 말씀해주셔도 좋고,
+        Slack DM이나 #ctu-ai-news 채널로 연락 주셔도 됩니다.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="vendor/twemoji.min.js"></script>
+
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    width: 1280,
+    height: 760,
+    margin: 0.06,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    controls: true,
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes],
+  }).then(() => {
+    // 마스코트 영상이 있는 슬라이드 재방문 시 재생 재개
+    Reveal.on('slidechanged', event => {
+      const video = event.currentSlide.querySelector('#mascot-video');
+      if (video) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+    });
+    // 모든 이모지를 로컬 Twemoji SVG로 교체 (오프라인 안전)
+    if (window.twemoji) {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg',
+        base: 'vendor/emoji/',
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

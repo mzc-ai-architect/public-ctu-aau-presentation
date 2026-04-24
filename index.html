@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTU AAU Presentations · MegazoneCloud</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="MegazoneCloud CTU AI Architect Unit 공개 발표 아카이브">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg-soft: #1a1a22;
+    --bg-hover: #252532;
+    --border: #2a2a32;
+    --text: #e8e8ea;
+    --muted: #888;
+    --accent: #4a90e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 3.5rem 1.5rem 2.5rem; }
+
+  header { margin-bottom: 2.5rem; }
+  .eyebrow {
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.8rem;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+  .sub { color: var(--muted); font-size: 0.95rem; }
+
+  .deck-list { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.8rem; }
+  .deck-card {
+    display: block;
+    padding: 1.15rem 1.35rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .deck-card:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .deck-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .deck-card .meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">MegazoneCloud · CTU AI Architect Unit</div>
+    <h1>📚 Public Presentations</h1>
+    <p class="sub">팀이 외부에 공유 가능한 발표 자료 모음</p>
+  </header>
+
+  <div class="deck-list">
+    <a class="deck-card" href="ai-news-digest/">
+      <h3>매일 아침, AI가 정리해주는 클라우드 업계 동향</h3>
+      <div class="meta">김보근 · 2026.04.29 · RSS × AI 에이전트 × S3로 만든 뉴스레터</div>
+    </a>
+    <!-- 새 발표는 여기에 카드 추가 -->
+  </div>
+
+  <footer>
+    © 2026 CTU AI Architect Unit, MegazoneCloud. All rights reserved. ·
+    <a href="https://github.com/mzc-ai-architect/public-ctu-aau-presentation">GitHub</a>
+  </footer>
+</div>
+
+</body>
+</html>
